@@ -35,7 +35,7 @@ flowchart TD
     end
 
     subgraph pipeline [AI Pipeline]
-        STT["Deepgram\nNova-2-Phonecall\nSTT"]
+        STT["Deepgram\nFlux\nSTT + Turn Detection"]
         VAD["Silero VAD\nEnd-of-Turn"]
         LLM["OpenAI\nGPT-4o-mini"]
         TTS["ElevenLabs\nFlash v2.5\nTTS"]
@@ -66,7 +66,7 @@ sequenceDiagram
     actor Customer
     participant LiveKit as LiveKit SIP
     participant Agent as Agent Worker
-    participant Deepgram as Deepgram STT
+    participant Deepgram as Deepgram Flux STT
     participant GPT as OpenAI GPT-4o-mini
     participant CRM as Mock CRM
     participant ElevenLabs as ElevenLabs TTS
@@ -166,7 +166,7 @@ Every model name, voice ID, and file path is sourced from `.env`. No hardcoded v
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `STT_MODEL` | `deepgram/nova-2-phonecall` | Speech-to-text model |
+| `STT_MODEL` | `deepgram/flux-general-en` | Speech-to-text model |
 | `LLM_MODEL` | `openai/gpt-4o-mini` | Language model |
 | `TTS_MODEL` | `elevenlabs/eleven_flash_v2_5` | Text-to-speech model |
 | `TTS_VOICE_ID` | ElevenLabs voice UUID | Speaker voice |
@@ -312,7 +312,7 @@ returns-agent/
 | Component | Technology | Reason |
 |---|---|---|
 | Voice framework | LiveKit Agents v1 | Open-source, native STT→LLM→TTS pipeline, built-in SIP telephony and tool calling |
-| STT | Deepgram Nova-2-Phonecall | Purpose-built for narrowband SIP/PSTN audio (8 kHz) — highest accuracy for phone calls |
+| STT | Deepgram Flux | First conversational STT model with built-in turn detection, natural interruption handling, and Nova-3 level accuracy |
 | LLM | OpenAI GPT-4o-mini | Fast, cost-effective, and highly reliable at structured function calling |
 | TTS | ElevenLabs Flash v2.5 | Lowest-latency ElevenLabs model with natural, professional voice quality |
 | VAD | Silero | Lightweight model, pre-warmed per worker to eliminate cold-start cost |
@@ -331,4 +331,4 @@ The assignment references VAPI, but LiveKit Agents provides the same capabilitie
 | Mock CRM replaces a real API | In production this would be an authenticated HTTP call to the order management system |
 | 30-day policy is a constant | In production this would be fetched from a policy or configuration service |
 | Refund processing is out of scope | The agent confirms the return and states the 5–7 day refund window; the actual refund trigger would be a second tool call |
-| `nova-2-phonecall` for STT | Optimal for SIP/PSTN narrowband audio; switch to `nova-3` in `.env` when testing via console mode with a wideband microphone |
+| Deepgram Flux for STT | Flux is a real-time conversational model designed specifically for voice agents. It has model-integrated turn detection and ultra-low latency. For pure transcription use cases, `nova-3` remains available as a fallback via `.env` |
