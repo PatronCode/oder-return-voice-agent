@@ -1,0 +1,20 @@
+# Core LiveKit Agents framework + Silero VAD (required for VAD prewarming)
+livekit-agents[silero]>=1.0
+
+# LiveKit Inference handles Deepgram STT, OpenAI LLM, and ElevenLabs TTS
+# via the managed proxy — no separate provider API keys needed for the voice
+# pipeline (only LIVEKIT_API_KEY and LIVEKIT_API_SECRET required).
+# The packages below are needed if you switch from inference.* to direct plugins:
+# livekit-plugins-deepgram
+# livekit-plugins-elevenlabs
+# livekit-plugins-openai
+
+# OpenAI SDK — used directly in the LLM policy tests (Part 3)
+openai>=1.0
+
+# Environment variable management
+python-dotenv>=1.0
+
+# Testing
+pytest>=7.0
+pytest-asyncio>=0.23
