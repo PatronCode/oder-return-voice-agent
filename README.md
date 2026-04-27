@@ -331,4 +331,4 @@ The assignment references VAPI, but LiveKit Agents provides the same capabilitie
 | Mock CRM replaces a real API | In production this would be an authenticated HTTP call to the order management system |
 | 30-day policy is a constant | In production this would be fetched from a policy or configuration service |
 | Refund processing is out of scope | The agent confirms the return and states the 5–7 day refund window; the actual refund trigger would be a second tool call |
-| Deepgram Flux for STT | Flux is a real-time conversational model designed specifically for voice agents. It has model-integrated turn detection and ultra-low latency. For pure transcription use cases, `nova-3` remains available as a fallback via `.env` |
+| Deepgram Flux for STT | Flux is a real-time conversational model designed specifically for voice agents. It has model-integrated turn detection and ultra-low latency. For pure transcription use cases |
